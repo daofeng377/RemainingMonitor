@@ -1,26 +1,49 @@
-# 余量监控
+<h1 align="center">余量监控 · RemainingMonitor</h1>
 
-一个贴在屏幕边缘的 Windows 小条。可显示外设电量、农历和节假日，可按需读取本机 Codex 的真实额度。
+<p align="center">在 Windows 屏幕边缘，随时查看外设电量和 Codex 剩余额度。</p>
 
-**[下载便携预览](#下载便携预览)** · [源码与编译](#源码与编译)
+<p align="center">
+  <a href="https://github.com/daofeng377/RemainingMonitor/releases/download/v0.1.0-beta.1/RemainingMonitor-v0.1.0-beta.1.zip"><img src="preview/download.svg" alt="下载 Windows 便携版 v0.1.0-beta.1" width="310"></a>
+</p>
 
-**真实额度需主动启用。** Windows 安装且已登录的 Codex 应用可用于查询。只在浏览器中使用 ChatGPT、仅有命令行工具或 API 密钥的环境不在本版支持范围内。未授权时，标有「示例」的额度和默认鼠标电量均为演示。
+<p align="center">
+  公开测试版 · 约 443 KB · 解压即用 · <a href="LICENSE">MIT 开源</a><br>
+  <a href="https://github.com/daofeng377/RemainingMonitor/releases/tag/v0.1.0-beta.1">版本说明</a>　·　<a href="https://github.com/daofeng377/RemainingMonitor/issues">反馈问题</a>　·　<a href="#源码与编译">源码与编译</a>
+</p>
 
-![吸附在屏幕转角的小条](preview/corner-strip.png)　![周日开头的月历，带有农历、节假日和调休标记](preview/month-popup.png)
+![余量监控转角小条与展开后的 Codex 消耗记录（示例数据）](preview/overview.png)
 
-## 下载便携预览
+## 第一次使用
 
-1. 如已发布，请打开仓库的 **Releases（发布版本）**，从预览版的附件下载 `余量监控-便携预览.zip`。没有附件时可按下方步骤从源码构建。
-2. 解压 ZIP，双击 `余量监控预览.exe`。首次启动时自动预选最多三台能读取电量的外设，低电量优先。点击整行调整，确认后点「开始使用」。没有设备时可点「重新检测」或单独「体验示例」。普通用户权限即可运行。
-3. 悬停约一秒展开，点击日期卡打开月历。右键「显示项目…」可以选择显示内容和顺序。
+1. [下载 Windows 便携版 ZIP](https://github.com/daofeng377/RemainingMonitor/releases/download/v0.1.0-beta.1/RemainingMonitor-v0.1.0-beta.1.zip)，解压后双击 `余量监控预览.exe`。当前测试版尚未进行数字签名。
+2. 勾选要显示的设备，点「开始使用」。首次启动会优先预选电量较低的外设，最多三台。也可以先点「体验示例」。
+3. 把小条拖到屏幕边缘或角落，悬停 1 秒展开。右键「显示项目」可调整顺序。退出时，右键托盘图标选择「彻底退出」。
 
-先在 Windows 连接外设，再通过「显示项目… → 添加设备…」选择设备。支持尝试读取蓝牙、USB / HID 设备和游戏手柄的电量。不同连接方式和驱动能提供的信息有所不同，详见[外设兼容性](source/外设兼容性.md)。
+> 读取真实额度需安装并登录 Windows 版 Codex，再主动启用。仅使用网页版 ChatGPT、命令行工具或 API 密钥无法接入。只看外设电量和日历无需登录。标有「示例」的数值由程序生成。
 
-设置保存在当前账户的 `%LOCALAPPDATA%\RemainingMonitorPreview`。从系统托盘右键选「彻底退出」可以关闭程序。
+## 小条上能看什么？
 
-本版已在 Windows 11 64 位环境核对解压、月历开关和布局保存。
+<table>
+<tr>
+<td width="36%"><img src="preview/month-popup.png" alt="月历中的农历、节假日和调休标记"></td>
+<td>
 
-## 接入 Codex 额度
+**外设电量**　多台设备共用一个位置，低电量优先。先在 Windows 连接鼠标、耳机、键盘或手柄，再右键「显示项目 → 添加设备…」。能否读取电量取决于设备、连接方式和驱动。[查看兼容性](source/外设兼容性.md)
+
+**额度记录**　外圈表示 5 小时，内圈表示 7 天。展开后悬停查看单个时段的消耗，滚轮翻页，点击标题折叠。虚线表示记录缺失。
+
+**农历与假期**　点击日期打开月历，查看农历、节假日和调休补班。
+
+</td>
+</tr>
+</table>
+
+## 数据与隐私
+
+设置和额度记录保存在本机 `%LOCALAPPDATA%\RemainingMonitorPreview`。按账号保留 7 天采样和 365 天每日汇总。隐藏额度后停止查询。撤销授权会清除本机公开版所有账号的额度记录和备份。
+
+<details>
+<summary>接入 Codex、查询频率与记录保存</summary>
 
 首次启动勾选「Codex 额度」，点击「开始使用」。已有用户右键小条，点击「接入本机 Codex 额度…」确认。再次点击确认后会撤销授权，清除本机公开版所有账号的额度记录与备份。只使用外设或体验示例无需启用。安装应用后可点「重新检测」。
 
@@ -32,13 +55,23 @@
 
 本机配置目录保存授权标记、最近额度和重置时间，以及账号、套餐与工作区信息生成的摘要，未保存原始邮箱。仅当本次可以核对同一身份，才在查询失败时显示最近缓存，数据会变灰并标注上次时间。过了重置时间的周期不再从缓存恢复。真实模式不提供 Token 明细和预测。
 
-## 反馈问题
+</details>
+
+<details>
+<summary>反馈问题与隐私注意事项</summary>
 
 右键小条选择「反馈问题…」，也可点异常旁的反馈入口。先查看排查建议和本地摘要，选择问题分类，按需补充说明，再点「复制摘要」。自动生成的字段不含设备原名、账号、额度、路径、日志或截图。请自行检查补充说明，复制后可能受到系统剪贴板同步设置的影响。
 
 反馈入口指向 [RemainingMonitor Issues](https://github.com/daofeng377/RemainingMonitor/issues)。用户主动打开预填页面时，预览内容和补充说明会进入浏览器地址及历史记录并发送至 GitHub。提交 Issue 前仍可编辑或取消。内容过长时请改为复制。
 
+</details>
+
 ## 源码与编译
+
+<details>
+<summary>展开查看 Windows 编译和打包步骤</summary>
+
+本版已在 Windows 11 64 位环境核对解压、月历开关和布局保存。
 
 想扩展读取方式，请参阅[数据源接入指南](source/数据源接入.md)。公开源码包用于构建便携预览，未包含个人配置和内部验收工具。
 
@@ -52,10 +85,9 @@
 .\source\Package-Preview.ps1 -OutputDirectory .\dist
 ```
 
-## 反馈问题
-
-可以在仓库的 **Issues（议题）** 提交问题，附上 Windows 版本、预览版本号和复现步骤。
+</details>
 
 ## 许可证
 
 本源码包中的项目自有代码采用 MIT 许可证。重新分发时请保留原版权和许可声明。[查看许可证](LICENSE)
+
